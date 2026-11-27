@@ -45,7 +45,6 @@ in
       mystmd
       nerdctl
       act
-      virtme-ng
       gitui
       terraform
       neovide

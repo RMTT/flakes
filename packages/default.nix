@@ -7,5 +7,4 @@ let
   };
 in
 {
-  virtme-ng = pkgs.callPackage ./virtme-ng { };
 }
