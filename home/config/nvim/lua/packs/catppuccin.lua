@@ -6,6 +6,7 @@ return {
             flavour = "mocha",
             integrations = {
                 barbar = true,
+                diffview = true,
             },
         }
         require('catppuccin').setup(opts)

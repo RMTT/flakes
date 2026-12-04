@@ -1,5 +1,5 @@
 hs.hotkey.bind({ "alt" }, "return", function()
-    hs.application.launchOrFocus("Ghostty")
+    hs.application.launchOrFocus("Rex")
 end)
 
 hs.hotkey.bind({ "alt" }, "e", function()

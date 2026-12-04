@@ -10,6 +10,7 @@ lib.mkIf (config.nixpkgs.system == "aarch64-darwin") (
       "ykman"
       "container"
       "fluxcd"
+      "openspec"
       "dart"
     ];
 

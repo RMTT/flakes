@@ -8,6 +8,7 @@ Welcome to the infrastructure and homelab configuration repository. This project
 - **Structure:**
   - `nixos/`: Contains NixOS machine configurations and modules.
   - `home/`: Contains Home Manager configurations for users (e.g., `mt`).
+  - `home/config/nvim`: Neovim configuration
   - `flake.nix`: The central entry point defining inputs and outputs.
   - `.agents/skills/`: Custom skills for specific workflows (Grafana, PromQL).
 

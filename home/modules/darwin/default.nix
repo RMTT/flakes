@@ -30,6 +30,7 @@
       usbutils
       kubectl
       smartmontools
+      sequoia-sq
 
       (pkgs.python3.withPackages (python-pkgs: [ ]))
       uv

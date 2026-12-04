@@ -39,10 +39,6 @@ return {
         }
         require("snacks").setup(opts)
 
-        vim.keymap.set({ "n", "t" }, "<A-i>", function()
-            toggle_float_term("zsh")
-        end, { noremap = true, silent = true, desc = "Toggle zsh Terminal" })
-
         vim.keymap.set({ "n", "t" }, "<A-g>", function()
             toggle_float_term("gitui")
         end, { noremap = true, silent = true, desc = "Toggle gitui" })
