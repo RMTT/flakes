@@ -10,7 +10,15 @@ Use partition label to identify partitions
 
 ### Install
 
-`nixos-install/nixos-rebuild --flake github:RMTT/machines#{machine name}`
+`nixos-install --flake github:RMTT/machines#{machine name}`
+
+### Deploy
+
+Deploy NixOS hosts using [Colmena](https://github.com/nix-community/colmena):
+
+- Deploy all hosts: `colmena apply`
+- Deploy a specific host: `colmena apply --on oracle`
+- Build without activating: `colmena build`
 
 ## macOS
 

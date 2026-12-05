@@ -42,6 +42,12 @@
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    colmena = {
+      url = "github:nix-community/colmena";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.stable.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -54,7 +60,8 @@
     }@inputs:
     with flake-utils.lib;
     {
-      nixosConfigurations = import ./nixos inputs;
+      colmenaHive = inputs.colmena.lib.makeHive (import ./nixos inputs);
+      nixosConfigurations = self.colmenaHive.nodes;
       nixosModules = import ./nixos/modules;
       homeConfigurations = import ./home inputs;
       homeModules = import ./home/modules;
@@ -77,7 +84,9 @@
           pre-commit-check = git-hooks;
         };
         devShells.default = pkgs.mkShellNoCC {
-          packages = with pkgs; [ ];
+          packages = with pkgs; [
+            colmena
+          ];
           shellHook = git-hooks.shellHook;
         };
       }

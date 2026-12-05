@@ -1,5 +1,6 @@
 {
   self,
+  nixpkgs,
   ...
 }@inputs:
 let
@@ -34,35 +35,48 @@ let
     )
   ];
 
-  mkNixOS =
+  mkNode =
     name:
     {
-      nixpkgs ? inputs.nixpkgs,
       extraModules ? [ ],
     }:
-    nixpkgs.lib.nixosSystem {
-      modules =
-        commonModules
-        ++ extraModules
-        ++ [
-          ./hosts/${name}
-          {
-            networking.hostName = name;
-          }
-        ];
+    {
+      imports = extraModules ++ [
+        ./hosts/${name}
+      ];
     };
 in
 {
-  oracle = mkNixOS "oracle" {
+  meta = {
+    nixpkgs = import nixpkgs {
+      system = "aarch64-linux";
+      config.allowUnfree = true;
+    };
+  };
+
+  defaults =
+    { name, lib, ... }:
+    {
+      imports = commonModules;
+      networking.hostName = lib.mkDefault name;
+      deployment = {
+        targetUser = lib.mkDefault "mt";
+        buildOnTarget = lib.mkDefault true;
+      };
+    };
+
+  oracle = mkNode "oracle" {
     extraModules = [
       {
+        deployment.targetHost = "oracle.rmtt.host";
         home-manager.users.mt = self.homeModules.server;
       }
     ];
   };
-  kube-runner = mkNixOS "kube-runner" {
+  kube-runner = mkNode "kube-runner" {
     extraModules = [
       {
+        deployment.targetHost = "kube-runner.rmtt.host";
         home-manager.users.mt = self.homeModules.server;
       }
     ];

@@ -21,7 +21,7 @@ Welcome to the infrastructure and homelab configuration repository. This project
 - **Secrets:** The project uses `sops-nix` for secret management. Never hardcode plaintext secrets into `.nix` files. Do not try to decrypt sops encrypted files; instead, tell the user what needs to be added.
 
 ### 2. Testing and Deployment
-- **NixOS:** Deployments or checks are performed with `nixos-rebuild build --flake .#<machine_name>` or `nixos-rebuild switch`.
+- **NixOS:** Deployments are managed with Colmena (`colmena apply`, `colmena apply --on <machine_name>`, `colmena build`); `nixosConfigurations` is also exported from `colmenaHive.nodes` for `nixos-rebuild` / `nix eval`.
 - **macOS/Darwin:** macOS is configured via `home-manager switch --flake .#darwin` along with `brew bundle --global` (and manual config for `rectangle` and `skhd`).
 - **Validation:** When fixing configuration errors, prefer small, incremental changes, verifying syntax before committing.
 
