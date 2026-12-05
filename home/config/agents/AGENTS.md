@@ -99,6 +99,7 @@ When multiple valid approaches exist, choose based on:
 - Make assumptions - verify with existing code
 
 **ALWAYS**:
+- Keep the code as modular as possible
 - Commit working code incrementally
 - Update plan documentation as you go
 - Learn from existing implementations

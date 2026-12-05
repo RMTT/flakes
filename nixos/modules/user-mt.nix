@@ -29,6 +29,7 @@ in
     };
     users.users.mt = {
       isNormalUser = true;
+      linger = true;
       home = "/home/mt";
       description = "mt";
       group = "mt";

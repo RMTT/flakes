@@ -37,6 +37,11 @@
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -52,6 +57,7 @@
       nixosConfigurations = import ./nixos inputs;
       nixosModules = import ./nixos/modules;
       homeConfigurations = import ./home inputs;
+      homeModules = import ./home/modules;
       snip = import ./nixos/snip.nix inputs;
     }
     // eachSystem [ system.x86_64-linux system.aarch64-linux system.aarch64-darwin ] (

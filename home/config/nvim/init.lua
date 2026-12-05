@@ -42,6 +42,9 @@ vim.o.encoding = 'utf-8'
 
 vim.o.completeopt = "menu,menuone,noselect"
 
+-- enable border for floating windows
+vim.o.winborder = "rounded"
+
 -- auto-reload files when modified externally
 vim.o.autoread = true
 vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "CursorHoldI", "FocusGained" }, {

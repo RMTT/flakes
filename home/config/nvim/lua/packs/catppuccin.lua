@@ -5,7 +5,6 @@ return {
         local opts = {
             flavour = "mocha",
             integrations = {
-                barbar = true,
                 diffview = true,
             },
         }
