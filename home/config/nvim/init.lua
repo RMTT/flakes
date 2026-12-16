@@ -45,28 +45,6 @@ vim.o.completeopt = "menu,menuone,noselect"
 -- enable border for floating windows
 vim.o.winborder = "rounded"
 
--- enable ui2
-vim.o.cmdheight = 0
-require('vim._core.ui2').enable({
-    enable = true,
-    msg = {
-        targets = 'msg',
-
-        cmd = {
-            height = 0.5,
-        },
-
-        msg = {
-            height = 0.5,
-            timeout = 4000,
-        },
-
-        dialog = {
-            height = 0.5,
-        },
-    },
-})
-
 -- setup treesitter folding
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
