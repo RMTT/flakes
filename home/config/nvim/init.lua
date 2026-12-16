@@ -45,13 +45,6 @@ vim.o.completeopt = "menu,menuone,noselect"
 -- enable border for floating windows
 vim.o.winborder = "rounded"
 
--- auto-reload files when modified externally
-vim.o.autoread = true
-vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "CursorHoldI", "FocusGained" }, {
-    command = "if mode() != 'c' | checktime | endif",
-    pattern = { "*" },
-})
-
 -- enable ui2
 vim.o.cmdheight = 0
 require('vim._core.ui2').enable({

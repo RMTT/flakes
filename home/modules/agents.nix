@@ -32,6 +32,9 @@
           "figma": {
             "serverUrl": "https://mcp.figma.com/mcp"
           },
+          "readwise-reader": {
+            "serverUrl": "https://mcp2.readwise.io/mcp"
+          },
           "context7": {
             "command": "npx",
             "args": [

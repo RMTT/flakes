@@ -11,7 +11,7 @@ rex.bind("cmd+n", "client.window.new")
 rex.bind("alt+shift+cmd+n", "session.new.on_host")
 
 -- Quick terminal
-rex.bind("alt+[Backquote]", "client.quick_terminal.toggle")
+rex.bind("cmd+[Backquote]", "client.quick_terminal.toggle")
 
 -- Panes
 rex.unbind("alt+cmd+enter", "pane.float")
