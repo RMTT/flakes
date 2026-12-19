@@ -4,6 +4,7 @@ lib.mkIf (config.nixpkgs.system == "aarch64-darwin") (
     taps = [
       "Sanyam-G/switch"
       "dart-lang/dart"
+      "hammerspoon/tap"
     ];
 
     brews = [
@@ -15,7 +16,7 @@ lib.mkIf (config.nixpkgs.system == "aarch64-darwin") (
     ];
 
     casks = [
-      "hammerspoon"
+      "hammerspoon/tap/hammerspoon2"
       "the-unarchiver"
       "cloudmounter"
       "google-chrome"
@@ -30,6 +31,7 @@ lib.mkIf (config.nixpkgs.system == "aarch64-darwin") (
       "appcleaner"
       "omniwm"
       "readdle-spark"
+      "betterdisplay"
     ];
 
   in
