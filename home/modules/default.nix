@@ -4,7 +4,6 @@
   darwin = ./darwin;
   ghostty = ./ghostty.nix;
   git = ./git.nix;
-  gitui = ./gitui.nix;
   gpg = ./gpg.nix;
   kitty = ./kitty.nix;
   kube = ./kube.nix;

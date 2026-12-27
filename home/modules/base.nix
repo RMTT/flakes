@@ -9,7 +9,6 @@
     ./shell.nix
     ./neovim.nix
     ./git.nix
-    ./gitui.nix
     ./rex.nix
     ./zellij.nix
     ./agents.nix

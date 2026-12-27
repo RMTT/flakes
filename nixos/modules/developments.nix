@@ -45,7 +45,6 @@ in
       mystmd
       nerdctl
       act
-      gitui
       terraform
       neovide
       rustup
