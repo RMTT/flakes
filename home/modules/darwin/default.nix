@@ -20,6 +20,7 @@
       nh
       ssh-to-age
       gitui
+      lazygit
       sshuttle
       lima # for running x86 vms and containers
       htop

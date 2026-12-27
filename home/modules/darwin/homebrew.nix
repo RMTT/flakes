@@ -27,6 +27,7 @@ lib.mkIf (config.nixpkgs.system == "aarch64-darwin") (
       "zotero"
       "opencode-desktop"
       "antigravity-cli"
+      "antigravity"
       "Sanyam-G/switch/switch" # for switch windows in current Space
       "appcleaner"
       "omniwm"

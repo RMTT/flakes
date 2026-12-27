@@ -14,7 +14,8 @@ vim.lsp.enable({
     'html',
     'eslint',
     'terraformls',
-    'dartls'
+    'dartls',
+    'tsp_server'
 })
 
 vim.lsp.codelens.enable(true)

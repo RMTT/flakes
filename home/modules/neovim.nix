@@ -37,6 +37,7 @@
       (python3.withPackages (ps: with ps; [ pylatexenc ]))
       eslint
       prettier
+      typespec
     ];
   };
 }
