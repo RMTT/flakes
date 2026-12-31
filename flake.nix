@@ -68,6 +68,9 @@
         };
         devShells.default = pkgs.mkShellNoCC {
           packages = [ ];
+          env = {
+            SOPS_AGE_KEY_CMD = "age-plugin-yubikey --identity";
+          };
           shellHook = git-hooks.shellHook;
         };
       }

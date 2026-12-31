@@ -1,5 +1,5 @@
 { config, ... }:
 {
-  sops.age.sshKeyPaths = [ "${config.home.homeDirectory}/.ssh/id_ed25519" ];
+  sops.age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
   sops.defaultSopsFile = ./keys.yaml;
 }
