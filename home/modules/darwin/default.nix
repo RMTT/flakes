@@ -8,7 +8,6 @@
     ./homebrew.nix
     ./hammerspoon.nix
     ../ghostty.nix
-    ../gpg.nix
   ];
 
   config = {
@@ -31,6 +30,7 @@
       kubectl
       smartmontools
       sequoia-sq
+      age-plugin-yubikey
 
       (pkgs.python3.withPackages (python-pkgs: [ ]))
       uv

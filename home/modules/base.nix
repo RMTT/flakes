@@ -40,6 +40,13 @@
     };
   };
 
+  programs.gpg.enable = true;
+  programs.gpg.scdaemonSettings = {
+    disable-ccid = true;
+    pcsc-shared = true;
+  };
+
+  services.yubikey-agent.enable = true;
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
