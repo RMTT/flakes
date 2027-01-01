@@ -14,7 +14,6 @@
     ./agents.nix
     ./kube.nix
     ../secrets
-
   ];
 
   programs.docker-cli = {
@@ -34,16 +33,12 @@
     nix-direnv.enable = true;
   };
 
-  editorconfig = {
+  programs.gpg = {
     enable = true;
-    settings = {
+    scdaemonSettings = {
+      disable-ccid = true;
+      pcsc-shared = true;
     };
-  };
-
-  programs.gpg.enable = true;
-  programs.gpg.scdaemonSettings = {
-    disable-ccid = true;
-    pcsc-shared = true;
   };
 
   services.yubikey-agent.enable = true;

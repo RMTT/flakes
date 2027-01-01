@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   xdg.configFile."nvim/lua".source = ../config/nvim/lua;
   xdg.configFile."nvim/lsp".source = ../config/nvim/lsp;
@@ -11,7 +11,7 @@
     withNodeJs = true;
     withRuby = true;
     initLua = builtins.readFile ../config/nvim/init.lua;
-    # install luanguage servers
+    # language servers and formatters
     extraPackages = with pkgs; [
       ripgrep
       lua-language-server

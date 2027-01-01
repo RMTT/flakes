@@ -14,25 +14,21 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-fresh.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    flake-utils.url = "github:numtide/flake-utils";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    home-manager.url = "github:nix-community/home-manager";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs-fresh";
-
-    sops-nix.url = "github:Mic92/sops-nix";
-    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nur.url = "github:nix-community/NUR";
 
     git-hooks-nix = {
       url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    rex = {
-      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -41,38 +37,33 @@
     {
       self,
       nixpkgs,
-      flake-utils,
       git-hooks-nix,
       ...
     }@inputs:
-    with flake-utils.lib;
+    let
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "aarch64-darwin"
+      ];
+      forAllSystems = nixpkgs.lib.genAttrs systems;
+    in
     {
       homeConfigurations = import ./home inputs;
       homeModules = import ./home/modules;
-    }
-    // eachSystem [ system.x86_64-linux system.aarch64-linux system.aarch64-darwin ] (
-      system:
-      let
-        pkgs = import nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
+
+      checks = forAllSystems (system: {
+        pre-commit-check = import ./git-hooks.nix {
+          pkgs = nixpkgs.legacyPackages.${system};
+          inherit git-hooks-nix;
         };
-        git-hooks = import ./git-hooks.nix { inherit pkgs git-hooks-nix; };
-      in
-      {
-        packages = import ./packages {
-          inherit inputs system;
+      });
+
+      devShells = forAllSystems (system: {
+        default = nixpkgs.legacyPackages.${system}.mkShellNoCC {
+          env.SOPS_AGE_KEY_CMD = "age-plugin-yubikey --identity";
+          shellHook = self.checks.${system}.pre-commit-check.shellHook;
         };
-        checks = {
-          pre-commit-check = git-hooks;
-        };
-        devShells.default = pkgs.mkShellNoCC {
-          packages = [ ];
-          env = {
-            SOPS_AGE_KEY_CMD = "age-plugin-yubikey --identity";
-          };
-          shellHook = git-hooks.shellHook;
-        };
-      }
-    );
+      });
+    };
 }

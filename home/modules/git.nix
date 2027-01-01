@@ -17,13 +17,16 @@
       init.defaultBranch = "main";
       credential."https://github.com".helper = "!/usr/bin/env gh auth git-credential";
       credential."https://gist.github.com".helper = "!/usr/bin/env gh auth git-credential";
-      user.name = "RMT";
-      user.email = "iamrmttt@gmail.com";
-      user.signingKey = "iamrmttt@gmail.com";
+      user = {
+        name = "RMT";
+        email = "iamrmttt@gmail.com";
+      };
       pull.rebase = true;
     };
   };
 
-  programs.gh.enable = true;
-  programs.gh.gitCredentialHelper.enable = false;
+  programs.gh = {
+    enable = true;
+    gitCredentialHelper.enable = false;
+  };
 }

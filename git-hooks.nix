@@ -1,5 +1,5 @@
 { pkgs, git-hooks-nix }:
-git-hooks-nix.lib.${pkgs.system}.run {
+git-hooks-nix.lib.${pkgs.stdenv.hostPlatform.system}.run {
   src = ./.;
   hooks = {
     sops-check = {

@@ -1,9 +1,8 @@
-{ pkgs, config, ... }:
+{ ... }:
 {
   imports = [
     ./fonts.nix
     ./packages.nix
-    ./wsl.nix
   ];
 
   # make npm install -g works
@@ -13,8 +12,4 @@
   home.file.".npmrc".text = ''
     prefix = ''${HOME}/.npm-packages
   '';
-
-  # services.easyeffects = {
-  #   enable = true;
-  # };
 }

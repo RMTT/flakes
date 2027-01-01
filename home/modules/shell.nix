@@ -1,68 +1,70 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 {
-
-  # bash configuration
-  # programs.bash.enable = true;
-
   # zsh configuration
+  home.packages = with pkgs; [ zsh-patina ];
+
   programs.zsh = {
     enable = true;
     enableCompletion = true;
+    defaultKeymap = "viins";
+    zplug = {
+      enable = true;
+      plugins = [
+        { name = "zsh-users/zsh-autosuggestions"; }
+        { name = "zsh-users/zsh-completions"; }
+        {
+          name = "plugins/extract";
+          tags = [ "from:oh-my-zsh" ];
+        }
+        {
+          name = "plugins/git";
+          tags = [ "from:oh-my-zsh" ];
+        }
+        { name = "jeffreytse/zsh-vi-mode"; }
+      ];
+    };
+    initContent = ''
+      if [[ "$TERM" == "xterm-kitty" ]] || [[ -n "$KITTY_PID" ]]; then
+        alias ssh="kitten ssh"
+      fi
+
+      if command -v kubectl &> /dev/null
+      then
+      	source <(kubectl completion zsh)
+      fi
+
+      if command -v zsh-patina &> /dev/null
+      then
+        eval "$(zsh-patina activate)"
+        source <(zsh-patina completion)
+      fi
+
+      if [ -e /opt/homebrew ]
+      then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+      fi
+    '';
   };
-  home.packages = with pkgs; [ zsh-patina ];
-  programs.zsh.zplug.enable = true;
-  programs.zsh.zplug.plugins = [
-    { name = "zsh-users/zsh-autosuggestions"; }
-    { name = "zsh-users/zsh-completions"; }
-    {
-      name = "plugins/extract";
-      tags = [ "from:oh-my-zsh" ];
-    }
-    {
-      name = "plugins/git";
-      tags = [ "from:oh-my-zsh" ];
-    }
-    { name = "jeffreytse/zsh-vi-mode"; }
-  ];
-  programs.zsh.defaultKeymap = "viins";
-  programs.zsh.initContent = ''
-    if [[ "$TERM" == "xterm-kitty" ]] || [[ -n "$KITTY_PID" ]]; then
-      alias ssh="kitten ssh"
-    fi
 
-    if command -v kubectl &> /dev/null
-    then
-    	source <(kubectl completion zsh)
-    fi
-
-    if command -v zsh-patina &> /dev/null
-    then
-      eval "$(zsh-patina activate)"
-      source <(zsh-patina completion)
-    fi
-
-    if [ -e /opt/homebrew ]
-    then
-      eval "$(/opt/homebrew/bin/brew shellenv)"
-    fi
-  '';
-
-  # startship configuration
+  # starship configuration
   programs.starship = {
     enable = true;
     settings = {
       add_newline = false;
-      character.success_symbol = "[>](bold green)";
-      character.error_symbol = "[>](bold red)";
-      character.vimcmd_symbol = "[<](bold green)";
-      character.vimcmd_replace_one_symbol = "[<](bold purple)";
-      character.vimcmd_replace_symbol = "[<](bold purple)";
-      character.vimcmd_visual_symbol = "[<](bold yellow)";
-
+      character = {
+        success_symbol = "[>](bold green)";
+        error_symbol = "[>](bold red)";
+        vimcmd_symbol = "[<](bold green)";
+        vimcmd_replace_one_symbol = "[<](bold purple)";
+        vimcmd_replace_symbol = "[<](bold purple)";
+        vimcmd_visual_symbol = "[<](bold yellow)";
+      };
       package.disabled = true;
       kubernetes.disabled = false;
-      shell.disabled = false;
-      shell.style = "cyan bold";
+      shell = {
+        disabled = false;
+        style = "cyan bold";
+      };
     };
   };
 }

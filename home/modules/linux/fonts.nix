@@ -1,10 +1,9 @@
 {
-  config,
   lib,
   pkgs,
   ...
 }:
-lib.mkIf (config.nixpkgs.system == "x86_64-linux") {
+lib.mkIf (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
   home.packages = with pkgs; [
     wqy_zenhei
     noto-fonts
